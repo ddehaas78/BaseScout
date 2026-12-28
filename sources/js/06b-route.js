@@ -98,6 +98,7 @@ function makeRoute(cfg) {
   // the route for the Base Scout Route mod (its own project, BaseScout-Route): the whole command, short enough for the
   // game's chat (256 characters): /route paste B2 + o / n / e (dimension) + ':' + x,z,key;… (base 36). A longer route:
   // BSR1: then base64 of {"dim": 0 | -1 | 1, "stops": [[x, z, name], …]}, pasted in the window /route paste alone opens.
+  // A structure also has its key, after the height (null when unknown): [x, z, name, y, key].
   // A stop has the height to reach after it when the seed gives it: x,z,key,y or [x, z, name, y] (mod 1.9.0; the mod
   // before it reads the rest and leaves the height out): the floor of the structure's first piece (ancient city, trial
   // chambers, bastion, stronghold: its stairs down), a nether fortress's first bridge (its deck), an ocean monument's
@@ -126,7 +127,7 @@ function makeRoute(cfg) {
     const b36 = n => Math.round(n).toString(36), ys = await Promise.all(list.map(yOf));
     const cmd = '/route paste B2' + 'one'[[0, -1, 1].indexOf(cfg.dim())] + ':' + list.map((p, i) => b36(p.x) + ',' + b36(p.z) + (p.key ? ',' + p.key + (ys[i] !== null ? ',' + b36(ys[i]) : '') : '')).join(';');
     if (cmd.length <= 256) { copy(cmd, 'Copied. In game: open the chat, Ctrl+V, Enter'); return; }
-    const bytes = new TextEncoder().encode(JSON.stringify({ dim: cfg.dim(), stops: list.map((p, i) => [p.x, p.z, tr(p.name)].concat(ys[i] !== null ? [ys[i]] : [])) }));
+    const bytes = new TextEncoder().encode(JSON.stringify({ dim: cfg.dim(), stops: list.map((p, i) => [p.x, p.z, tr(p.name)].concat(p.key ? [ys[i], p.key] : ys[i] !== null ? [ys[i]] : [])) }));
     let bin = ''; for (const c of bytes) bin += String.fromCharCode(c);
     copy('BSR1:' + btoa(bin), 'Long route: copied. In game, type /route paste, then paste it in the window (Ctrl+V)');
   };

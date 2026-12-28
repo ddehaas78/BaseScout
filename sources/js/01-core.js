@@ -51,13 +51,13 @@ const BIOMES = [
   // "More biomes": single variants (the chips above group some of them, e.g. Ocean covers every ocean)
   ['sunflower','Sunflower plains',129,1],['snowytaiga','Snowy taiga',30,1],['oldbirch','Old growth birch forest',155,1],['oldpine','Old growth pine taiga',32,1],['oldspruce','Old growth spruce taiga',160,1],['sparsejungle','Sparse jungle',23,1],['savplateau','Savanna plateau',36,1],['wsavanna','Windswept savanna',163,1],['woodbad','Wooded badlands',38,1],['eroded','Eroded badlands',165,1],['grove','Grove',178,1],['jagged','Jagged peaks',180,1],['frozenpeaks','Frozen peaks',181,1],['stonypeaks','Stony peaks',182,1],['wforest','Windswept forest',34,1],['gravelly','Windswept gravelly hills',131,1],['stonyshore','Stony shore',25,1],['snowybeach','Snowy beach',26,1],['frozenriver','Frozen river',11,1],['deepocean','Deep ocean',24,1],['lukewarm','Lukewarm ocean',45,1],['coldocean','Cold ocean',46,1],['frozenocean','Frozen ocean',10,1],
   // cave biomes: found underground (see CAVE_Y in worker.js); the map still shows the surface
-  ['dripstone','Dripstone caves',174,2],['lush','Lush caves',175,2],['deepdark','Deep dark',183,2],['sulfur','Sulfur caves',188,2],
+  ['dripstone','Dripstone caves',174,2],['lush','Lush caves',175,2],['deepdark','Deep dark',183,2],['sulfur','Sulfur caves',188,2],['icecaves','Ice caves',189,2],
 ].map(([key, name, swatch, minor]) => ({ key, name, swatch, minor: !!minor, cave: minor === 2 }));
 const NETHER_BIOMES = [['nwastes', 'Nether wastes', 8], ['soulsand', 'Soul sand valley', 170], ['crimson', 'Crimson forest', 171],
   ['warped', 'Warped forest', 172], ['basalt', 'Basalt deltas', 173]].map(([key, name, swatch]) => ({ key, name, swatch }));
 // Java versions, newest first: [label, cubiomes version, changes after 1.21.4 (see wrap.c)]
 const VERSIONS = [
-  ['26.3', 28, 4], ['26.2', 28, 3], ['26.1.2', 28, 2], ['26.1.1', 28, 2], ['26.1', 28, 2],
+  ['26.4.1', 28, 5], ['26.4', 28, 5], ['26.3', 28, 4], ['26.2', 28, 3], ['26.1.2', 28, 2], ['26.1.1', 28, 2], ['26.1', 28, 2],
   ['1.21.11', 28, 2], ['1.21.10', 28, 2], ['1.21.9', 28, 2], ['1.21.8', 28, 1], ['1.21.7', 28, 1], ['1.21.6', 28, 1], ['1.21.5', 28, 1],
   ['1.21.4', 28, 0], ['1.21.3', 27, 0], ['1.21.2', 27, 0], ['1.21.1', 26, 0], ['1.21', 26, 0],
   ['1.20.6', 25, 0], ['1.20.5', 25, 0], ['1.20.4', 25, 0], ['1.20.3', 25, 0], ['1.20.2', 25, 0], ['1.20.1', 25, 0], ['1.20', 25, 0],
@@ -65,12 +65,12 @@ const VERSIONS = [
   ['1.18.2', 22, 0], ['1.18.1', 22, 0], ['1.18', 22, 0],
 ];
 const vAge = label => { const i = VERSIONS.findIndex(v => v[0] === label); return i < 0 ? -1 : VERSIONS.length - i; };   // bigger = newer
-let VER = '26.3';
+let VER = '26.4.1';
 try { const v = localStorage.getItem('basescout.ver'); if (vAge(v) > 0) VER = v; } catch {}
 const verOf = label => { const v = VERSIONS.find(q => q[0] === label) || VERSIONS[0]; return { mc: v[1], ext: v[2] }; };
 const curVer = () => verOf(VER);
 // first version where a structure or biome exists (the rest exist in every version listed)
-const SINCE = { lib: '26.1', ancient: '1.19', trial: '1.21', trail: '1.20', camp: '26.3', mangrove: '1.19', cherry: '1.20', pale: '1.21.4', dappled: '26.3', sulfur: '26.2', deepdark: '1.19' };
+const SINCE = { lib: '26.1', ancient: '1.19', trial: '1.21', trail: '1.20', camp: '26.3', mangrove: '1.19', cherry: '1.20', pale: '1.21.4', dappled: '26.3', sulfur: '26.2', icecaves: '26.4', deepdark: '1.19' };
 const inVer = (key, label = VER) => !SINCE[key] || vAge(label) >= vAge(SINCE[key]);
 // shown on the Seed map only (Show on map > Biomes): coral reefs grow in warm oceans, not the deep ones
 const MAP_EXTRA_BIOMES = [{ key: 'coralreef', name: 'Coral reef', swatch: 44, color: '#ff6f91', after: 'warmocean' }];

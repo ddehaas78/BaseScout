@@ -44,6 +44,7 @@ function setVersion(label) {
   token++; job = null; exact = []; close = []; sel = null; tilesDone = 0;
   findMap.reset(); findMap.draw(); $('mempty').hidden = false; $('mempty').textContent = 'Pick a result to see the area around it.';
   renderPalette(); renderTarget(); renderToggles(); renderResults();
+  if (typeof renderShowTab === 'function') renderShowTab();   // the biome buttons of this version
   lastSeed = undefined; seedChanged();
   if (curTab === 'lib') renderLib();
 }

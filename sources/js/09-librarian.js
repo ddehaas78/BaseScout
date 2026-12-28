@@ -105,8 +105,8 @@ const libRerolls = (i, pos) => i - pos + 1;   // the next roll is 1 reroll away
 function renderLib() {
   const seed = parseSeed($('seed').value), okVer = inVer('lib');
   $('libVerNote').hidden = okVer;
-  $('libVerNote').innerHTML = okVer ? '' : `Librarian trades can only be predicted from Java 26.1. The version picked at the top is <b>${escH(VER)}</b>. <button type="button" id="libToNew" style="padding:3px 9px;font-size:12px;margin-left:4px">Use 26.3</button>`;
-  if (!okVer) $('libToNew').onclick = () => setVersion('26.3');
+  $('libVerNote').innerHTML = okVer ? '' : `Librarian trades can only be predicted from Java 26.1. The version picked at the top is <b>${escH(VER)}</b>. <button type="button" id="libToNew" style="padding:3px 9px;font-size:12px;margin-left:4px">Use 26.4.1</button>`;
+  if (!okVer) $('libToNew').onclick = () => setVersion('26.4.1');
   document.querySelectorAll('.liblang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === libLang));
   const pos = libGetPos(seed);
   if (libMode !== 'locate') libMode = 'known';   // no roll number saved yet: start at 0, like a new world

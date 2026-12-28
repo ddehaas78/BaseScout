@@ -45,6 +45,14 @@ function jigPool(name) {   // the pool's list, each element repeated as many tim
   if (!POOLS[name]) { const P = JIG.pools[name], list = []; for (const [e, w] of P.els) { const el = jigElement(e); for (let i = 0; i < w; i++) list.push(el); } POOLS[name] = { list, fb: P.fb }; }
   return POOLS[name];
 }
+// 26.4 changed a few pieces (js/06d-jigsaw264.js): they are swapped in while that version is picked
+let jigNew = false;
+function jigUse(isNew) {
+  if (isNew === jigNew) return;
+  jigNew = isNew;
+  for (const i in JIG_264) [JIG.temps[i], JIG_264[i]] = [JIG_264[i], JIG.temps[i]];
+  for (const k in POOLS) delete POOLS[k];
+}
 // the jigsaw blocks of an element placed at pos, turned r: { pos, front, top, name, target, pool, joint, prio, sel }
 function jigBlocks(el, pos, r, rnd) {
   if (el.t === 'L') return jigBlocks(el.els[0], pos, r, rnd);
@@ -74,6 +82,7 @@ const fits = (free, b) => b[0] >= free.box[0] && b[1] >= free.box[1] && b[2] >= 
 
 // build the structure that starts in chunk (cx, cz): its pieces [{ el, name, pos, rot, box, depth }], in the game's order
 function jigAssemble(ws, cx, cz, conf, startPool) {
+  jigUse(verAtLeast(VER, '26.4'));
   const rnd = chunkRand(ws, cx, cz);
   const y0 = conf.ySample ? conf.ySample[0] + rnd.nextInt(conf.ySample[1] - conf.ySample[0] + 1) : conf.y;   // trial chambers: a random height first
   const rot = rnd.nextInt(4), P0 = jigPool(startPool); if (!P0) return null;

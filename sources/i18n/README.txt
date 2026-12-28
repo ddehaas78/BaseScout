@@ -9,6 +9,7 @@ Interface translations (js/11-i18n.js is made from these):
               the 1.21.4 texture mirror lacks), from the 26.3 models and textures of misode/mcmeta: python3 loot_icons.py
   jigsaw.py   writes ../js/06d-jigsawdata.js: pools and pieces of bastions, ancient cities and abandoned camps
               (size, jigsaw blocks, containers), from misode/mcmeta tag 26.3-data: python3 jigsaw.py
+  jigsaw_new.py writes ../js/06d-jigsaw264.js: the pieces 26.4 changed, from a jigsaw.py build with 26.4-data
   mat_names.py writes ../js/13a-matnames.js (every block and item: id → English name) and adds their names
               to game.json, for the Materials tab: python3 mat_names.py <folder with the game's lang files>
   game.py     rebuilds game.json from the game's lang files put in a lang/ folder here (uses job_keys.json)

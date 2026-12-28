@@ -15,7 +15,7 @@ const BIOME_IDS = {
   swamp: [6], mangrove: [184], mushroom: [14], snowy: [12, 30], icespikes: [140], peaks: [180, 181, 182],
   slopes: [178, 179], windswept: [3, 131, 34], ocean: [0, 24, 10, 44, 45, 46, 47, 48, 49, 50], warmocean: [44, 47],
   river: [7, 11], beach: [16, 26], dappled: [187],
-  dripstone: [174], lush: [175], deepdark: [183], sulfur: [188],
+  dripstone: [174], lush: [175], deepdark: [183], sulfur: [188], icecaves: [189],
   sunflower: [129], snowytaiga: [30], oldbirch: [155], oldpine: [32], oldspruce: [160], sparsejungle: [23], savplateau: [36], wsavanna: [163], woodbad: [38], eroded: [165], grove: [178], jagged: [180], frozenpeaks: [181], stonypeaks: [182], wforest: [34], gravelly: [131], stonyshore: [25], snowybeach: [26], frozenriver: [11], deepocean: [24, 48, 49, 50], lukewarm: [45, 48], coldocean: [46, 49], frozenocean: [10, 50],
   nwastes: [8], soulsand: [170], crimson: [171], warped: [172], basalt: [173],
 };
@@ -23,7 +23,7 @@ const WATER = new Set([0, 24, 10, 44, 45, 46, 47, 48, 49, 50, 7, 11]);
 
 let E = null, curSeed = null, curVer = null, curMc = 28, strongholds = null, jobId = 0;
 // ver: { mc, ext } = the cubiomes version and the changes after 1.21.4 (see wrap.c / biomes.h)
-const verKey = v => v ? v.mc + '.' + v.ext : '28.4';
+const verKey = v => v ? v.mc + '.' + v.ext : '28.5';
 
 const WASI = () => ({ fd_close: () => 0, fd_fdstat_get: () => 0, fd_prestat_get: () => 8, fd_prestat_dir_name: () => 28,
   fd_seek: () => 0, fd_write: () => 0, proc_exit: () => {} });
@@ -39,7 +39,7 @@ async function load(bytes) {
 }
 function useSeed(seed, ver) {
   const vk = verKey(ver);
-  if (curVer !== vk) { const v = ver || { mc: 28, ext: 4 }; E.set_version(v.mc, v.ext); curVer = vk; curMc = v.mc; curSeed = null; island = null; gateCache = null; }
+  if (curVer !== vk) { const v = ver || { mc: 28, ext: 5 }; E.set_version(v.mc, v.ext); curVer = vk; curMc = v.mc; curSeed = null; island = null; gateCache = null; }
   if (curSeed === seed) return;
   E.set_seed(BigInt(seed)); curSeed = seed; strongholds = null;
 }
@@ -118,8 +118,8 @@ function candidateBiomes(cand, TC, mi, ma, mj, mb, gx0, gz0, GW, GH) {
   return grid;
 }
 // Cave biomes are underground: look at 4 depths (blocks 16, -8, -32, -56) and count the biome if it is at any of them.
-const CAVE_KEYS = new Set(['dripstone', 'lush', 'deepdark', 'sulfur']), CAVE_Y = [4, -2, -8, -14];   // y in quarter blocks
-const CAVE_BIT = { 174: 1, 175: 2, 183: 4, 188: 8 };
+const CAVE_KEYS = new Set(['dripstone', 'lush', 'deepdark', 'sulfur', 'icecaves']), CAVE_Y = [4, -2, -8, -14];   // y in quarter blocks
+const CAVE_BIT = { 174: 1, 175: 2, 183: 4, 188: 8, 189: 16 };
 function caveGrids(scale, cx0, cz0, w, h) { return CAVE_Y.map(y => biomes(scale, cx0, cz0, w, h, y)); }
 function biomeMask(key, grid, caves) {   // caves: () => the cave grids, made only when a cave biome is asked for
   const ids = new Set(BIOME_IDS[key]), mask = new Uint8Array(grid.length);
@@ -369,7 +369,7 @@ function areaOverworld(msg) {
     E.dealloc(p); E.dealloc(q);
   }
   if (!grid) grid = biomes(S, cx0, cz0, W, H, msg.y);
-  let cave = null;   // Seed map with a cave biome picked: per cell, which cave biomes are under it (1 dripstone, 2 lush, 4 deep dark, 8 sulfur)
+  let cave = null;   // Seed map with a cave biome picked: per cell, which cave biomes are under it (1 dripstone, 2 lush, 4 deep dark, 8 sulfur, 16 ice)
   if (msg.cave) { cave = new Uint8Array(W * H); for (const g of caveGrids(S, cx0, cz0, W, H)) for (let k = 0; k < g.length; k++) cave[k] |= CAVE_BIT[g[k]] || 0; }
   const bx0 = cx0 * S, bz0 = cz0 * S, bx1 = bx0 + W * S, bz1 = bz0 + H * S;
   const structs = {};

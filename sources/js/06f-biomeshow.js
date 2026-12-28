@@ -6,7 +6,7 @@ const MAP_BIOME_IDS = {
   swamp: [6], mangrove: [184], mushroom: [14], snowy: [12, 30], icespikes: [140], peaks: [180, 181, 182],
   slopes: [178, 179], windswept: [3, 131, 34], ocean: [0, 24, 10, 44, 45, 46, 47, 48, 49, 50], warmocean: [44, 47],
   river: [7, 11], beach: [16, 26], dappled: [187],
-  dripstone: [174], lush: [175], deepdark: [183], sulfur: [188],
+  dripstone: [174], lush: [175], deepdark: [183], sulfur: [188], icecaves: [189],
   sunflower: [129], snowytaiga: [30], oldbirch: [155], oldpine: [32], oldspruce: [160], sparsejungle: [23], savplateau: [36], wsavanna: [163], woodbad: [38], eroded: [165], grove: [178], jagged: [180], frozenpeaks: [181], stonypeaks: [182], wforest: [34], gravelly: [131], stonyshore: [25], snowybeach: [26], frozenriver: [11], deepocean: [24, 48, 49, 50], lukewarm: [45, 48], coldocean: [46, 49], frozenocean: [10, 50],
   nwastes: [8], soulsand: [170], crimson: [171], warped: [172], basalt: [173],
 };
@@ -87,7 +87,7 @@ const coralChunk = (cx, cz) => {   // corals in this chunk (if it is warm ocean)
 function drawBiomeOutlines(M) {
   if (!shownBiomes.size || xDim === 1 || !M.layers.length) return;
   const keys = [...shownBiomes].filter(k => mapBiomes().some(b => b.key === k)), coral = keys.includes('coralreef');
-  const CAVE_BITS = { dripstone: 1, lush: 2, deepdark: 4, sulfur: 8 }, caveWant = keys.reduce((a, k) => a | (CAVE_BITS[k] || 0), 0) << 8;   // underground (cave bits, as idAt gives them)
+  const CAVE_BITS = { dripstone: 1, lush: 2, deepdark: 4, sulfur: 8, icecaves: 16 }, caveWant = keys.reduce((a, k) => a | (CAVE_BITS[k] || 0), 0) << 8;   // underground (cave bits, as idAt gives them)
   const ids = new Set(keys.filter(k => !CAVE_BITS[k]).flatMap(k => MAP_BIOME_IDS[k] || []));
   if (!ids.size && !coral && !caveWant) return;
   const T = biomeTiles(M); if (!T) return;

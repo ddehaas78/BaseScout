@@ -6,7 +6,7 @@ const NEAR_MAX = 32768;
 // and the closest spot of these biomes (the rarer ones, and every Nether biome), read from the same squares' biome grids:
 // to within a few blocks up close, about 128 blocks far away (the grid there has one cell per 256 blocks)
 const NEAR_BIOMES = { 0: ['mushroom', 'cherry', 'pale', 'dappled', 'icespikes', 'badlands', 'jungle', 'bamboo', 'mangrove', 'flower', 'meadow', 'dark', 'warmocean',
-  'lush', 'dripstone', 'deepdark', 'sulfur'],   // cave biomes: under the spot (any of the depths the Spot finder looks at)
+  'lush', 'dripstone', 'deepdark', 'sulfur', 'icecaves'],   // cave biomes: under the spot (any of the depths the Spot finder looks at)
   '-1': ['nwastes', 'soulsand', 'crimson', 'warped', 'basalt'] };
 let nearJob = 0, nearOnArea = () => {};
 function nearestFrom(p) {
@@ -16,7 +16,7 @@ function nearestFrom(p) {
   const id = ++nearJob, dim = xDim, found = {}, bfound = {};
   let todo = dimKeys(), half = 512, btodo = (NEAR_BIOMES[dim] || []).filter(k => inVer(k));
   const idKeys = new Map();   // biome id → the chips it counts for
-  const CAVE_BITS = { dripstone: 1, lush: 2, deepdark: 4, sulfur: 8 };
+  const CAVE_BITS = { dripstone: 1, lush: 2, deepdark: 4, sulfur: 8, icecaves: 16 };
   for (const k of btodo) if (!CAVE_BITS[k]) for (const b of MAP_BIOME_IDS[k] || []) { if (!idKeys.has(b)) idKeys.set(b, []); idKeys.get(b).push(k); }
   const ask = () => mapWorker.postMessage({ type: 'area', seed, ver: curVer(), dim, tag: 'near:' + id, x: p.x, z: p.z,
     scale: half > 4096 ? 256 : half > 1024 ? 64 : 16, halfX: half, halfZ: half, keys: todo, sig: '', cave: btodo.some(k => CAVE_BITS[k]) });

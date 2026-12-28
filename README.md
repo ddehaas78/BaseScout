@@ -33,7 +33,7 @@ Keep `index.html`, `gen.js`, `lang/`, `fonts/` and `seeds.txt` in the same folde
 
 ## Route mod
 
-The **Mod** button of the Route panel copies the route for **Base Scout Route**, a Fabric 26.3 mod kept in its own project (`BaseScout-Route`): in game, paste it in the chat (Ctrl+V, Enter) and the next stop shows at the top of the screen with a line of particles leading to it. What is copied is the whole command `/route paste B2…`: `B2`, then `o` / `n` / `e` for the dimension, `:` and each stop `x,z,key` (base 36, the structure's key), short enough for the game's chat (256 characters). A longer route is copied as `BSR1:` then base64 of `{"dim": 0 | -1 | 1, "stops": [[x, z, name], …]}`: in game, `/route paste` alone opens a window to paste it in (no length limit there).
+The **Mod** button of the Route panel copies the route for **Base Scout Route**, a Fabric 26.4 mod kept in its own project (`BaseScout-Route`): in game, paste it in the chat (Ctrl+V, Enter) and the next stop shows at the top of the screen with a line of particles leading to it. What is copied is the whole command `/route paste B2…`: `B2`, then `o` / `n` / `e` for the dimension, `:` and each stop `x,z,key` (base 36, the structure's key), short enough for the game's chat (256 characters). A longer route is copied as `BSR1:` then base64 of `{"dim": 0 | -1 | 1, "stops": [[x, z, name], …]}`: in game, `/route paste` alone opens a window to paste it in (no length limit there).
 
 ---
 
@@ -47,7 +47,7 @@ The icon is `sources/app/icon-192.png` and `sources/app/icon-512.png` (192 × 19
 
 ## Versions
 
-Top left, **Java version**: every version from **1.18 to 26.3** (26.3 by default). The search, the maps and the list of structures and biomes follow the chosen version. Anything that doesn't exist yet in a version (for example trial chambers before 1.21, the Dappled Forest before 26.3) disappears from the lists. If a ring contains one, the item is struck through and left out of the search.
+Top left, **Java version**: every version from **1.18 to 26.4.1** (26.4.1 by default). The search, the maps and the list of structures and biomes follow the chosen version. Anything that doesn't exist yet in a version (for example trial chambers before 1.21, the Dappled Forest before 26.3) disappears from the lists. If a ring contains one, the item is struck through and left out of the search.
 
 Generation changes were checked in the game's data files, version by version:
 
@@ -60,6 +60,7 @@ Generation changes were checked in the game's data files, version by version:
 | 26.1 | No generation change. |
 | 26.2 | New underground biome **Sulfur Caves** (counts for strongholds, trial chambers, mineshafts, ruined portals). |
 | 26.3 | New biome **Dappled Forest** (replaces plains in cold, very dry areas with positive "weirdness") and new structure **Abandoned Camp**. |
+| 26.4 | New cave biome **Ice caves** (under cold, frozen areas with high "weirdness"); strongholds can also aim for it. Ancient city and igloo chests have new loot. |
 
 26.3 computes its terrain at reduced precision (float): biome edges can move by about one block. Check a spot in game before building.
 
@@ -328,6 +329,7 @@ The script downloads cubiomes (commit `e61f905`, its latest version), applies th
 
 | Version | Added |
 |---|---|
+| v145 | **Java 26.4 and 26.4.1**: the generator, **Ice caves** (Spot finder, **Show on map › Biomes**, **Nearest**), the strongholds they move, the new loot in ancient cities and igloos, and the changed camp pieces. Route › **Mod**: long codes also carry each structure's key |
 | v144 | **Get the mod** under the title: Base Scout Route on GitHub (Releases) and on Modrinth |
 | v143 | The repo is renamed to BaseScout: the site is now at https://ddehaas78.github.io/BaseScout/ (old links stop working; an installed app has to be installed again) |
 | v142 | Route › **Mod**: more stops carry the height to reach: strongholds (the floor of the stairs down), nether fortresses (the first bridge), bastions, ocean monuments (their middle, Y 50), End cities and End ships (from the End's ground). Not the structures the ground places (villages, temples…), nor mineshafts. An End ship needs to be added to the route again (from v142) to carry it |

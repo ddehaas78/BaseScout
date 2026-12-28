@@ -134,7 +134,7 @@ UI = {
 "Trying seeds. Matching seeds show up here.": ["Essai de seeds. Ceux qui conviennent apparaissent ici.", "Probando semillas. Las que encajan aparecen aquí."],
 "Copy": ["Copier", "Copiar"],
 "Star": ["Favori", "Favorita"],
-"Generation follows the Java version picked at the top (1.18 to 26.3). Check a spot in game before you build. Biomes are checked every 16 blocks, so edges can be a few blocks off. A biome counts as in a ring when any part of it reaches into the ring.": ["La génération suit la version Java choisie en haut (1.18 à 26.3). Vérifie un endroit en jeu avant de construire. Les biomes sont vérifiés tous les 16 blocs, les bords peuvent donc être décalés de quelques blocs. Un biome compte dans un cercle dès qu'une partie y entre.", "La generación sigue la versión Java elegida arriba (1.18 a 26.3). Comprueba el sitio en el juego antes de construir. Los biomas se miran cada 16 bloques, así que los bordes pueden variar unos bloques. Un bioma cuenta en un anillo si cualquier parte entra en él."],
+"Generation follows the Java version picked at the top (1.18 to 26.4.1). Check a spot in game before you build. Biomes are checked every 16 blocks, so edges can be a few blocks off. A biome counts as in a ring when any part of it reaches into the ring.": ["La génération suit la version Java choisie en haut (1.18 à 26.4.1). Vérifie un endroit en jeu avant de construire. Les biomes sont vérifiés tous les 16 blocs, les bords peuvent donc être décalés de quelques blocs. Un biome compte dans un cercle dès qu'une partie y entre.", "La generación sigue la versión Java elegida arriba (1.18 a 26.4.1). Comprueba el sitio en el juego antes de construir. Los biomas se miran cada 16 bloques, así que los bordes pueden variar unos bloques. Un bioma cuenta en un anillo si cualquier parte entra en él."],
 "Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.": ["Pas un produit officiel Minecraft. Ni approuvé par Mojang ou Microsoft, ni associé à eux.", "No es un producto oficial de Minecraft. No aprobado ni asociado con Mojang o Microsoft."],
 # seed map
 "Go to": ["Aller à", "Ir a"],
@@ -633,7 +633,7 @@ UI = {
 "Were the rolls one after the other, with none skipped? Another player's librarian in between counts too.": ["Les tirages se sont-ils suivis, sans en sauter ? Le bibliothécaire d'un autre joueur entre-temps compte aussi.", "¿Las tiradas fueron seguidas, sin saltarse ninguna? El bibliotecario de otro jugador en medio también cuenta."],
 "Go back one roll": ["Revenir d'un tirage", "Volver una tirada atrás"],
 "Nothing like that in the rolls worked out so far.": ["Rien de tel dans les tirages calculés jusqu'ici.", "Nada así en las tiradas calculadas hasta ahora."],
-"Use 26.3": ["Utiliser 26.3", "Usar 26.3"],
+"Use 26.4.1": ["Utiliser 26.4.1", "Usar 26.4.1"],
 "Librarian trades can only be predicted from Java 26.1. The version picked at the top is": ["Les échanges du bibliothécaire ne se prévoient qu'à partir de Java 26.1. La version choisie en haut est", "Los tratos del bibliotecario solo se predicen desde Java 26.1. La versión elegida arriba es"],
 "More than 200": ["Plus de 200", "Más de 200"],
 "Copied the list. Paste it into seeds.txt.": ["Liste copiée. Colle-la dans seeds.txt.", "Lista copiada. Pégala en seeds.txt."],

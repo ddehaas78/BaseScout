@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")"
 W=${WASI_SDK:-wasi-sdk-25.0-x86_64-linux}
 if [ ! -d cubiomes ]; then
-  # cubiomes as of November 2024 (its last update), plus the Base Scout changes for 1.21.5 to 26.3
+  # cubiomes as of November 2024 (its last update), plus the Base Scout changes for 1.21.5 to 26.4
   git clone -q https://github.com/Cubitect/cubiomes.git cubiomes
   (cd cubiomes && git checkout -q e61f90580cbdd883214a8054670dacae655e59c0 && git apply ../cubiomes-basescout.patch)
 fi

@@ -64,6 +64,16 @@ function lootTableFor(name, ver) {
   let pick = null; for (const [first, pools] of t) if (verAtLeast(ver, first)) pick = pools;
   return pick;
 }
+// 26.4 changed two chest tables (by hand, from the game's data: i18n/loot.py makes the ones up to 26.3). The two new
+// pictures are loaded from the game's files when shown.
+{
+  const url = 'https://raw.githubusercontent.com/misode/mcmeta/26.4-assets/assets/minecraft/textures/';
+  const add = (id, name, tex) => { LOOT_ICONS[id] = url + tex + '.png'; return LOOT_ITEMS.push([id, name, tex]) - 1; };
+  const slate = add('chiseled_soulshale', 'Chiseled Soulshale', 'block/chiseled_soulshale'), disc = add('music_disc_flurry', 'Music Disc', 'item/music_disc_flurry');
+  const next = (name, change) => { const pools = JSON.parse(JSON.stringify(lootTableFor(name, '26.3'))); change(pools); LOOT_TABLES[name].push(['26.4', pools]); };
+  next('chests/ancient_city', p => { const e = p[0][1]; e.splice(e.findIndex(x => x[0] >= 0 && LOOT_ITEMS[x[0]][0] === 'iron_leggings') + 1, 0, [slate, 3, []]); });
+  next('chests/igloo_chest', p => p.push([[1, 1], [[disc, 1, []]], 0, [0.3]]));
+}
 // enchanting with levels (enchanting-table rules), with Java's Random
 function lootEnchant(r, key, cost) {
   const E = LOOT_FOR[key], q = (E.e >> 2) + 1;

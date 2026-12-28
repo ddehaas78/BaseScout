@@ -393,6 +393,7 @@ void colors(unsigned char *out) {
     initBiomeColors((unsigned char (*)[3])out);
     out[3*dappled_forest] = 0xd2; out[3*dappled_forest+1] = 0x6a; out[3*dappled_forest+2] = 0x2a;   // autumn orange
     out[3*sulfur_caves] = 0xc8; out[3*sulfur_caves+1] = 0xb4; out[3*sulfur_caves+2] = 0x32;
+    out[3*ice_caves] = 0x7a; out[3*ice_caves+1] = 0xc8; out[3*ice_caves+2] = 0xf0;   // icy blue
 }
 
 __attribute__((export_name("biome_name")))

@@ -166,7 +166,7 @@ const LIB_THEAD = $('libTable').tHead.innerHTML;
 function renderJobMain() {
   const seed = parseSeed($('seed').value), okVer = inVer('lib');
   $('libVerNote').hidden = okVer;
-  if (!okVer) { $('libVerNote').innerHTML = `Villager trades can only be predicted from Java 26.1. The version picked at the top is <b>${escH(VER)}</b>. <button type="button" id="libToNew" style="padding:3px 9px;font-size:12px;margin-left:4px">Use 26.3</button>`; $('libToNew').onclick = () => setVersion('26.3'); }
+  if (!okVer) { $('libVerNote').innerHTML = `Villager trades can only be predicted from Java 26.1. The version picked at the top is <b>${escH(VER)}</b>. <button type="button" id="libToNew" style="padding:3px 9px;font-size:12px;margin-left:4px">Use 26.4.1</button>`; $('libToNew').onclick = () => setVersion('26.4.1'); }
   document.querySelectorAll('input[name=libmode]').forEach(r => r.checked = r.value === jobMode);
   $('libLocate').hidden = jobMode !== 'locate';
   if (jobMode === 'locate' && !MAIN.obs) { MAIN.obs = [obsEmpty(MAIN), obsEmpty(MAIN), obsEmpty(MAIN)]; renderObs(MAIN); }
