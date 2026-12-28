@@ -329,6 +329,7 @@ The script downloads cubiomes (commit `e61f905`, its latest version), applies th
 
 | Version | Added |
 |---|---|
+| v146 | Spot finder › **Add things**: the same buttons as **Show on map** on the Seed map (dim until placed in a ring) |
 | v145 | **Java 26.4 and 26.4.1**: the generator, **Ice caves** (Spot finder, **Show on map › Biomes**, **Nearest**), the strongholds they move, the new loot in ancient cities and igloos, and the changed camp pieces. Route › **Mod**: long codes also carry each structure's key |
 | v144 | **Get the mod** under the title: Base Scout Route on GitHub (Releases) and on Modrinth |
 | v143 | The repo is renamed to BaseScout: the site is now at https://ddehaas78.github.io/BaseScout/ (old links stop working; an installed app has to be installed again) |

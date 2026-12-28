@@ -150,8 +150,8 @@ button.go.stop { background: var(--raised); color: var(--ink); border-color: var
 .tabs { display: flex; gap: 4px; }
 .tabs button { padding: 5px 10px; font-size: 12.5px; }
 .tabs button[aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.palette { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; padding: 8px; border: 1px dashed var(--line); border-radius: 6px; }
-.palette.hot { border-color: var(--warn); background: var(--warn-soft); }
+.palette { min-height: 60px; }
+.palette.hot { outline: 2px dashed var(--warn); outline-offset: 3px; }
 #paneFind.seedsmode:not(.ringsub) .ringonly, #paneFind:not(.seedsmode) .seedsonly, #paneFind.ringsub .fixonly { display: none !important; }
 #paneFind:not(.seedsmode) .coresfld { visibility: hidden; }   /* keeps its room: nothing moves when the mode changes */
 .startrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
@@ -458,8 +458,6 @@ input:focus-visible, select:focus-visible { border-color: #fff !important; outli
   box-shadow: inset 2px 2px 0 #1e1e1e, inset -2px -2px 0 #5c5c5c, 0 0 0 1px #000 !important; padding: 4px 8px 4px 5px !important; font-family: var(--f-body);
 }
 .chip:hover { background: #4a4a4a !important; }
-.palette { border: 0 !important; border-radius: 0 !important; background: #c6c6c6; box-shadow: inset 2px 2px 0 #555, inset -2px -2px 0 #fff; padding: 8px !important; }
-.palette .pdiv { color: #3f3f3f !important; text-shadow: none; font-family: var(--mc); }
 .fixbox { border-radius: 0 !important; border: 2px dashed #6b6b6b !important; }
 .frow { border-radius: 0 !important; border: 2px solid #000 !important; background: #2b2b2b !important; box-shadow: inset 2px 2px 0 #555; }
 .frow .fbslot { border-radius: 0 !important; }
@@ -508,18 +506,10 @@ input:focus-visible, select:focus-visible { border-color: #fff !important; outli
 .libtable tr:hover td { background: rgba(255,255,255,.06); }
 .libres { border-radius: 0 !important; background: rgba(0,0,0,.5) !important; }
 
-/* Add things: dark inventory, chips lined up in 3 even columns (structures and biomes) */
-.palette { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px !important;
-  background: rgba(0,0,0,.45) !important; box-shadow: inset 2px 2px 0 #000, inset -2px -2px 0 #3a3a3a !important; }
-/* Seed map > Show on map: 3 columns with the same text as the Spot finder's chips, so the names fit */
+/* Seed map > Show on map and Spot finder > Add things: 3 columns, smaller text so the names fit */
 .toggles .tog { font: 500 11.5px var(--f-body) !important; padding: 4px 8px 4px 5px !important; gap: 5px !important; }
-.palette .pdiv { grid-column: 1 / -1; color: #a8a8a8 !important; margin: 4px 0 0; }
-.palette .chip { max-width: none !important; width: 100%; min-width: 0; box-sizing: border-box; justify-content: flex-start;
-  background: #3a3a3a !important; box-shadow: inset 2px 2px 0 #1e1e1e, inset -2px -2px 0 #5c5c5c !important; }
-.palette .chip:hover { background: #4a4a4a !important; }
-.palette .chip .t { flex: 1; min-width: 0; }
-.palette .chip .cnt { margin-left: auto; color: #ffff55 !important; }
-.palette .chip.used { opacity: .45; }
+.toggles .tog .t { flex: 1; }
+.toggles .tog .cnt { margin-left: auto; color: inherit; }
 
 /* Librarian: item pictures, emeralds next to every price, the "what you see" rolls as dark menu rows */
 img.mci { width: 16px; height: 16px; image-rendering: pixelated; vertical-align: -3px; flex: none; }
@@ -987,7 +977,7 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
         <h2>Add things <span class="tabs" role="tablist">
           <button type="button" role="tab" id="tabS" aria-selected="true">Structures</button>
           <button type="button" role="tab" id="tabB" aria-selected="false">Biomes</button></span></h2>
-        <div class="palette" id="palette" aria-label="Things you can place"></div>
+        <div class="palette toggles" id="palette" aria-label="Things you can place"></div>
         <button type="button" id="unplace" class="ringonly" hidden>Remove</button>
         <p class="hint ringonly">Drag a chip into a ring, or click it then click a ring. To remove one: drag it out of the rings, or click it then click Remove.</p>
         <p class="hint seedsonly fixonly">Drag a structure into Fixed spots, or click it then click the box. Biomes go into a spot's "in" box the same way. Click a biome in that box to remove it.</p>
@@ -2507,9 +2497,11 @@ function renderPalette() {
     // structures can be placed many times; a biome only once
     const n = findMode === 'seeds' && seedsSub === 'fixed' ? 0 : placed.filter(q => q.kind === it.kind && q.key === it.key).length;   // Find seeds: no rings
     const used = it.kind === 'biome' && n > 0;
-    const c = document.createElement('div');
-    c.className = 'chip' + (used ? ' used' : '') + (armed && !armed.ref && armed.kind === it.kind && armed.key === it.key ? ' sel' : '');
-    c.tabIndex = 0; c.innerHTML = chipHTML({ kind: it.kind, key: it.key }) + (it.kind === 'structure' && n ? `<span class="cnt">×${n}</span>` : '');
+    // the same button as Seed map > Show on map: pressed once it's in a ring (or picked to be placed)
+    const c = document.createElement('button'); c.type = 'button';
+    c.className = 'chip tog' + (armed && !armed.ref && armed.kind === it.kind && armed.key === it.key ? ' sel' : '');
+    c.setAttribute('aria-pressed', n > 0 || c.classList.contains('sel'));
+    c.innerHTML = chipHTML({ kind: it.kind, key: it.key }) + (it.kind === 'structure' && n ? `<span class="cnt">×${n}</span>` : '');
     c.title = used ? meta(it).name + ' (placed, drag to move)' : meta(it).name;
     bindChip(c, used ? { ref: placed.find(q => q.kind === it.kind && q.key === it.key) } : { kind: it.kind, key: it.key });
     p.appendChild(c);

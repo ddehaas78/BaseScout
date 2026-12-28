@@ -54,9 +54,11 @@ function renderPalette() {
     // structures can be placed many times; a biome only once
     const n = findMode === 'seeds' && seedsSub === 'fixed' ? 0 : placed.filter(q => q.kind === it.kind && q.key === it.key).length;   // Find seeds: no rings
     const used = it.kind === 'biome' && n > 0;
-    const c = document.createElement('div');
-    c.className = 'chip' + (used ? ' used' : '') + (armed && !armed.ref && armed.kind === it.kind && armed.key === it.key ? ' sel' : '');
-    c.tabIndex = 0; c.innerHTML = chipHTML({ kind: it.kind, key: it.key }) + (it.kind === 'structure' && n ? `<span class="cnt">×${n}</span>` : '');
+    // the same button as Seed map > Show on map: pressed once it's in a ring (or picked to be placed)
+    const c = document.createElement('button'); c.type = 'button';
+    c.className = 'chip tog' + (armed && !armed.ref && armed.kind === it.kind && armed.key === it.key ? ' sel' : '');
+    c.setAttribute('aria-pressed', n > 0 || c.classList.contains('sel'));
+    c.innerHTML = chipHTML({ kind: it.kind, key: it.key }) + (it.kind === 'structure' && n ? `<span class="cnt">×${n}</span>` : '');
     c.title = used ? meta(it).name + ' (placed, drag to move)' : meta(it).name;
     bindChip(c, used ? { ref: placed.find(q => q.kind === it.kind && q.key === it.key) } : { kind: it.kind, key: it.key });
     p.appendChild(c);

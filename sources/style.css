@@ -138,8 +138,8 @@ button.go.stop { background: var(--raised); color: var(--ink); border-color: var
 .tabs { display: flex; gap: 4px; }
 .tabs button { padding: 5px 10px; font-size: 12.5px; }
 .tabs button[aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.palette { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; padding: 8px; border: 1px dashed var(--line); border-radius: 6px; }
-.palette.hot { border-color: var(--warn); background: var(--warn-soft); }
+.palette { min-height: 60px; }
+.palette.hot { outline: 2px dashed var(--warn); outline-offset: 3px; }
 #paneFind.seedsmode:not(.ringsub) .ringonly, #paneFind:not(.seedsmode) .seedsonly, #paneFind.ringsub .fixonly { display: none !important; }
 #paneFind:not(.seedsmode) .coresfld { visibility: hidden; }   /* keeps its room: nothing moves when the mode changes */
 .startrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
